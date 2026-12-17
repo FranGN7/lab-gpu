@@ -1,0 +1,18 @@
+#!/bin/bash
+#SBATCH --job-name=hamming_gpu
+#SBATCH -p hpc-bio-bohr-excl
+#SBATCH --cpus-per-task=4
+#SBATCH --output=hamming_gpu.out
+#SBATCH --error=hamming_gpu.err
+#SBATCH --mail-user=franciscojose.guillenn@um.es
+#SBATCH --mail-type=END,FAIL
+
+module load anaconda/2025.06
+
+export HAMMING_N=$1
+export HAMMING_LENGTH=$2
+
+ipython hamming-gpu-alumno06.ipynb
+
+module unload anaconda/2025.06
+
